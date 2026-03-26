@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SmashCord — Cordage Badminton · Tonnerrois (89)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0a0a0a;--surface:#131313;--card:#1a1a1a;--border:rgba(255,255,255,0.07);--white:#f0f0ee;--muted:#666;--lime:#c8f02a;--lime2:#a8cc1a;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--white);font-family:'Barlow',sans-serif;font-weight:300;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:20px 48px;background:rgba(10,10,10,0.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:900;letter-spacing:0.06em;text-transform:uppercase;color:var(--white);text-decoration:none;}
+.nav-logo span{color:var(--lime);}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-size:0.8rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:var(--lime);}
+.nav-cta{background:var(--lime);color:var(--bg);font-family:'Barlow Condensed',sans-serif;font-size:0.9rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:10px 24px;text-decoration:none;transition:background 0.2s,transform 0.2s;}
+.nav-cta:hover{background:var(--lime2);transform:translateY(-1px);}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 48px 80px;position:relative;overflow:hidden;}
+.strings-deco{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.strings-deco line{stroke:var(--lime);stroke-width:0.5;opacity:0.06;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:0.78rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--lime);margin-bottom:20px;animation:fadeUp 0.8s ease 0.2s both;}
+.hero-eyebrow::before{content:'';width:30px;height:2px;background:var(--lime);}
+.hero-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(4.5rem,12vw,12rem);font-weight:900;text-transform:uppercase;line-height:0.9;letter-spacing:-0.01em;animation:fadeUp 0.8s ease 0.35s both;}
+.hero-title .outline{-webkit-text-stroke:2px var(--white);color:transparent;}
+.hero-title .accent{color:var(--lime);}
+.hero-sub{font-size:clamp(1rem,2vw,1.3rem);color:var(--muted);max-width:520px;line-height:1.7;margin-top:30px;animation:fadeUp 0.8s ease 0.5s both;}
+.hero-actions{display:flex;gap:16px;margin-top:48px;flex-wrap:wrap;animation:fadeUp 0.8s ease 0.65s both;}
+.btn-primary{background:var(--lime);color:var(--bg);font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:16px 40px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:background 0.2s,transform 0.2s;border:none;cursor:pointer;}
+.btn-primary:hover{background:var(--lime2);transform:translateY(-2px);}
+.btn-secondary{border:1px solid var(--border);color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:16px 40px;text-decoration:none;transition:border-color 0.2s,color 0.2s;}
+.btn-secondary:hover{border-color:var(--lime);color:var(--lime);}
+.hero-badges{display:flex;gap:40px;margin-top:70px;flex-wrap:wrap;animation:fadeUp 0.8s ease 0.8s both;}
+.badge{display:flex;flex-direction:column;}
+.badge-num{font-family:'Barlow Condensed',sans-serif;font-size:2.4rem;font-weight:900;color:var(--lime);line-height:1;}
+.badge-label{font-size:0.78rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:4px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* PHOTO STRIP */
+.photo-strip{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3px;}
+.photo-slot{background:var(--card);aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:1px dashed rgba(200,240,42,0.2);font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);transition:border-color 0.2s,background 0.2s;cursor:pointer;}
+.photo-slot:hover{border-color:var(--lime);background:rgba(200,240,42,0.03);}
+.photo-slot:first-child{aspect-ratio:16/9;}
+.photo-slot svg{opacity:0.3;}
+.photo-slot-label{font-size:0.68rem;opacity:0.5;}
+
+/* TICKER */
+.ticker-wrap{background:var(--lime);padding:14px 0;overflow:hidden;}
+.ticker{display:flex;white-space:nowrap;animation:ticker 22s linear infinite;}
+.ticker-item{display:inline-flex;align-items:center;gap:24px;font-family:'Barlow Condensed',sans-serif;font-size:0.9rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--bg);padding:0 24px;}
+.ticker-dot{width:6px;height:6px;background:var(--bg);border-radius:50%;opacity:0.4;}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:100px 48px;}
+.section-tag{font-size:0.72rem;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:var(--lime);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.section-tag::before{content:'';width:24px;height:2px;background:var(--lime);}
+
+/* TARIFS */
+#tarifs{background:var(--surface);}
+.tarifs-header{margin-bottom:64px;}
+.tarifs-header h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.5rem,5vw,5rem);font-weight:900;text-transform:uppercase;line-height:0.95;}
+.tarifs-header h2 span{color:var(--lime);}
+.tarifs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;background:var(--border);}
+.tarif-card{background:var(--card);padding:50px 40px;transition:background 0.3s;}
+.tarif-card:hover{background:#202020;}
+.tarif-card.featured{background:var(--lime);color:var(--bg);}
+.tarif-card.featured .tarif-desc,.tarif-card.featured .tarif-note{color:rgba(0,0,0,0.6);}
+.tarif-badge{display:inline-block;background:var(--bg);color:var(--lime);font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:5px 12px;margin-bottom:24px;}
+.tarif-price{font-family:'Barlow Condensed',sans-serif;font-size:5rem;font-weight:900;line-height:1;}
+.tarif-price sup{font-size:2rem;vertical-align:top;margin-top:10px;}
+.tarif-title{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:700;text-transform:uppercase;margin:12px 0 10px;}
+.tarif-desc{font-size:0.9rem;line-height:1.6;color:var(--muted);}
+.tarif-note{font-size:0.78rem;color:var(--muted);margin-top:20px;padding-top:20px;border-top:1px solid var(--border);}
+.tarif-card.featured .tarif-note{border-top-color:rgba(0,0,0,0.15);}
+
+/* COULEURS */
+#couleurs{padding:100px 48px;}
+.couleurs-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.couleurs-left h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.5rem,4vw,4.5rem);font-weight:900;text-transform:uppercase;line-height:0.95;margin-bottom:20px;}
+.couleurs-left h2 span{color:var(--lime);}
+.couleurs-left p{font-size:1rem;line-height:1.75;color:var(--muted);max-width:420px;}
+.couleurs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px;}
+.color-swatch{aspect-ratio:1;border-radius:4px;cursor:pointer;position:relative;overflow:hidden;border:2px solid transparent;transition:transform 0.2s,box-shadow 0.2s,border-color 0.2s;}
+.color-swatch:hover{transform:scale(1.06);box-shadow:0 8px 30px rgba(0,0,0,0.5);}
+.color-swatch.selected{border-color:var(--lime)!important;transform:scale(1.08);box-shadow:0 0 20px rgba(200,240,42,0.35);}
+.color-swatch::after{content:attr(data-name);position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.55);color:#fff;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;padding:5px 3px;text-align:center;backdrop-filter:blur(4px);}
+.racket-visual{display:flex;justify-content:center;align-items:flex-start;padding-top:10px;}
+.racket-visual svg{width:100%;max-width:180px;filter:drop-shadow(0 0 50px rgba(200,240,42,0.12));}
+.bicouleur-note{margin-top:16px;padding:14px 18px;background:rgba(200,240,42,0.05);border-left:2px solid var(--lime);font-size:0.82rem;color:var(--muted);line-height:1.6;}
+.bicouleur-note strong{color:var(--white);}
+#bicouleur-picker{display:none;margin-top:14px;padding:18px;background:var(--card);border:1px solid var(--border);}
+#bicouleur-picker .picker-label{font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+#bicouleur-picker .picker-row{display:flex;gap:20px;flex-wrap:wrap;}
+#bicouleur-picker .picker-col label{display:block;font-size:0.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;}
+#bicouleur-picker select{background:var(--surface);color:var(--white);border:1px solid var(--border);padding:7px 12px;font-family:'Barlow',sans-serif;font-size:0.88rem;outline:none;cursor:pointer;}
+
+/* PRODUITS */
+#produits{background:var(--surface);}
+.produits-header{margin-bottom:56px;}
+.produits-header h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.5rem,5vw,5rem);font-weight:900;text-transform:uppercase;line-height:0.95;}
+.produits-header h2 span{color:var(--lime);}
+.produits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--border);}
+.produit-card{background:var(--card);padding:40px;display:flex;flex-direction:column;gap:16px;transition:background 0.2s;}
+.produit-card:hover{background:#1f1f1f;}
+.produit-icon{width:56px;height:56px;background:rgba(200,240,42,0.08);border:1px solid rgba(200,240,42,0.15);display:flex;align-items:center;justify-content:center;}
+.produit-name{font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:700;text-transform:uppercase;}
+.produit-desc{font-size:0.88rem;line-height:1.65;color:var(--muted);}
+.produit-photo{width:100%;aspect-ratio:4/3;margin-top:auto;background:var(--surface);border:1px dashed rgba(200,240,42,0.1);display:flex;align-items:center;justify-content:center;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.15);gap:8px;flex-direction:column;}
+
+/* EQUIPE */
+#equipe{padding:100px 48px;}
+.equipe-header{margin-bottom:56px;}
+.equipe-header h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.5rem,5vw,5rem);font-weight:900;text-transform:uppercase;line-height:0.95;}
+.equipe-header h2 span{color:var(--lime);}
+.equipe-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--border);}
+.membre-card{background:var(--card);padding:50px 40px;display:flex;gap:32px;align-items:center;}
+.membre-photo{width:110px;height:130px;flex-shrink:0;background:var(--surface);border:1px dashed rgba(200,240,42,0.15);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.15);}
+.membre-info{flex:1;}
+.membre-name{font-family:'Barlow Condensed',sans-serif;font-size:2.8rem;font-weight:900;text-transform:uppercase;line-height:0.95;}
+.membre-nickname{color:var(--lime);font-family:'Barlow Condensed',sans-serif;font-size:0.95rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;margin-top:8px;}
+.membre-phone{display:inline-flex;align-items:center;gap:10px;margin-top:24px;font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:700;color:var(--lime);letter-spacing:0.05em;text-decoration:none;border:1px solid rgba(200,240,42,0.2);padding:12px 22px;transition:background 0.2s,color 0.2s;}
+.membre-phone:hover{background:var(--lime);color:var(--bg);}
+
+/* CONTACT */
+#contact{background:var(--surface);}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.contact-left h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.5rem,4vw,4.5rem);font-weight:900;text-transform:uppercase;line-height:0.9;margin-bottom:20px;}
+.contact-left h2 span{color:var(--lime);}
+.contact-left p{font-size:0.95rem;line-height:1.75;color:var(--muted);}
+.contact-cards{display:flex;flex-direction:column;gap:3px;margin-top:40px;}
+.contact-card{background:var(--card);padding:24px 28px;display:flex;align-items:center;gap:20px;text-decoration:none;transition:background 0.2s;}
+.contact-card:hover{background:#202020;}
+.contact-card-icon{width:44px;height:44px;background:rgba(200,240,42,0.08);border:1px solid rgba(200,240,42,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.contact-card-info{flex:1;}
+.contact-card-label{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);}
+.contact-card-value{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:700;color:var(--lime);margin-top:2px;}
+.contact-card-name{font-size:0.82rem;color:var(--muted);}
+.contact-form{display:flex;flex-direction:column;gap:3px;background:var(--border);}
+.form-field{background:var(--card);display:flex;flex-direction:column;}
+.form-field label{display:block;padding:16px 24px 0;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);}
+.form-field input,.form-field textarea,.form-field select{background:transparent;border:none;outline:none;font-family:'Barlow',sans-serif;font-size:1rem;color:var(--white);padding:8px 24px 18px;width:100%;resize:none;}
+.form-field select{cursor:pointer;}
+.form-field select option{background:var(--card);color:var(--white);}
+.form-field textarea{min-height:90px;}
+.form-submit{background:var(--lime);color:var(--bg);font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;border:none;padding:20px 40px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;transition:background 0.2s,transform 0.2s;width:100%;}
+.form-submit:hover{background:var(--lime2);transform:translateY(-2px);}
+.form-submit:disabled{opacity:0.5;cursor:not-allowed;transform:none;}
+
+/* TOAST */
+#toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--lime);color:var(--bg);font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:16px 32px;z-index:9999;transition:transform 0.4s ease;pointer-events:none;border-radius:2px;}
+#toast.show{transform:translateX(-50%) translateY(0);}
+#toast.error{background:#e82020;color:#fff;}
+
+/* FOOTER */
+footer{background:#060606;padding:60px 48px 36px;border-top:1px solid var(--border);}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:50px;}
+.footer-logo{font-family:'Barlow Condensed',sans-serif;font-size:2rem;font-weight:900;text-transform:uppercase;}
+.footer-logo span{color:var(--lime);}
+.footer-tagline{font-size:0.82rem;color:var(--muted);margin-top:8px;}
+.footer-nav{display:flex;gap:60px;}
+.footer-col h5{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--lime);margin-bottom:18px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-col ul a{font-size:0.88rem;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.footer-col ul a:hover{color:var(--white);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:30px;border-top:1px solid var(--border);font-size:0.75rem;color:var(--muted);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:860px){
+  nav{padding:18px 20px;}.nav-links{display:none;}
+  section{padding:70px 20px;}#hero{padding:110px 20px 60px;}
+  .tarifs-grid,.equipe-grid,.contact-inner,.couleurs-layout,.produits-grid{grid-template-columns:1fr;}
+  .photo-strip{grid-template-columns:1fr;}
+  .footer-top{flex-direction:column;gap:40px;}.footer-nav{flex-wrap:wrap;gap:30px;}
+  .membre-card{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<div id="toast"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Smash<span>Cord</span></a>
+  <ul class="nav-links">
+    <li><a href="#tarifs">Tarifs</a></li>
+    <li><a href="#couleurs">Couleurs</a></li>
+    <li><a href="#produits">Produits</a></li>
+    <li><a href="#equipe">L'équipe</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Réserver un cordage</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <svg class="strings-deco" viewBox="0 0 1400 900" preserveAspectRatio="none">
+    <line x1="0" y1="150" x2="1400" y2="150"/><line x1="0" y1="250" x2="1400" y2="250"/>
+    <line x1="0" y1="350" x2="1400" y2="350"/><line x1="0" y1="450" x2="1400" y2="450"/>
+    <line x1="0" y1="550" x2="1400" y2="550"/><line x1="0" y1="650" x2="1400" y2="650"/>
+    <line x1="800" y1="0" x2="800" y2="900"/><line x1="900" y1="0" x2="900" y2="900"/>
+    <line x1="1000" y1="0" x2="1000" y2="900"/><line x1="1100" y1="0" x2="1100" y2="900"/>
+    <line x1="1200" y1="0" x2="1200" y2="900"/>
+  </svg>
+  <div class="hero-eyebrow">Cordage Badminton · Tonnerrois, Yonne (89)</div>
+  <h1 class="hero-title"><span class="outline">Smash</span><br><span class="accent">Cord</span></h1>
+  <p class="hero-sub">Cordage professionnel de vos raquettes de badminton dans le Tonnerrois. Rapide, soigné, accessible — par des passionnés pour des joueurs.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Faire recorder ma raquette →</a>
+    <a href="#tarifs" class="btn-secondary">Voir les tarifs</a>
+  </div>
+  <div class="hero-badges">
+    <div class="badge"><div class="badge-num">15€</div><div class="badge-label">Cordage fourni</div></div>
+    <div class="badge"><div class="badge-num">10€</div><div class="badge-label">Votre cordage</div></div>
+    <div class="badge"><div class="badge-num">25+</div><div class="badge-label">Raquettes cordées</div></div>
+    <div class="badge"><div class="badge-num">⚡</div><div class="badge-label">Délai rapide</div></div>
+  </div>
+</section>
+
+<!-- PHOTOS -->
+<div class="photo-strip">
+  <div class="photo-slot">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+    <div>Photo principale</div><div class="photo-slot-label">Ex : raquette en cours de cordage</div>
+  </div>
+  <div class="photo-slot">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+    <div>Photo 2</div>
+  </div>
+  <div class="photo-slot">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+    <div>Photo 3</div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <div class="ticker-item">+25 raquettes cordées <div class="ticker-dot"></div></div>
+    <div class="ticker-item">15€ cordage inclus <div class="ticker-dot"></div></div>
+    <div class="ticker-item">10€ avec votre cordage <div class="ticker-dot"></div></div>
+    <div class="ticker-item">7 couleurs · Bi-couleur <div class="ticker-dot"></div></div>
+    <div class="ticker-item">Logos sur cordage <div class="ticker-dot"></div></div>
+    <div class="ticker-item">Volants · Grips · Chaussures <div class="ticker-dot"></div></div>
+    <div class="ticker-item">Tonnerrois, Yonne (89) <div class="ticker-dot"></div></div>
+    <div class="ticker-item">+25 raquettes cordées <div class="ticker-dot"></div></div>
+    <div class="ticker-item">15€ cordage inclus <div class="ticker-dot"></div></div>
+    <div class="ticker-item">10€ avec votre cordage <div class="ticker-dot"></div></div>
+    <div class="ticker-item">7 couleurs · Bi-couleur <div class="ticker-dot"></div></div>
+    <div class="ticker-item">Logos sur cordage <div class="ticker-dot"></div></div>
+    <div class="ticker-item">Volants · Grips · Chaussures <div class="ticker-dot"></div></div>
+    <div class="ticker-item">Tonnerrois, Yonne (89) <div class="ticker-dot"></div></div>
+  </div>
+</div>
+
+<!-- TARIFS -->
+<section id="tarifs">
+  <div class="tarifs-header reveal">
+    <div class="section-tag">Nos tarifs</div>
+    <h2>Simple. <span>Transparent.</span><br>Accessible.</h2>
+  </div>
+  <div class="tarifs-grid reveal">
+    <div class="tarif-card featured">
+      <div class="tarif-badge">⭐ Tout inclus</div>
+      <div class="tarif-price"><sup>€</sup>15</div>
+      <div class="tarif-title">Cordage Fourni</div>
+      <div class="tarif-desc">On s'occupe de tout. Vous amenez votre raquette, on fournit le cordage et on effectue le recâblage complet.</div>
+      <div class="tarif-note">✓ Cordage inclus &nbsp;·&nbsp; ✓ Choix couleur &nbsp;·&nbsp; ✓ Bi-couleur &nbsp;·&nbsp; ✓ Logo possible</div>
+    </div>
+    <div class="tarif-card">
+      <div class="tarif-price"><sup>€</sup>10</div>
+      <div class="tarif-title">Votre Cordage</div>
+      <div class="tarif-desc">Vous avez déjà votre cordage ? On s'occupe uniquement de la pose, avec le même soin et la même précision.</div>
+      <div class="tarif-note">✓ Pose seule &nbsp;·&nbsp; ✓ Tous types de cordages &nbsp;·&nbsp; ✓ Logo possible</div>
+    </div>
+  </div>
+  <div class="reveal" style="margin-top:24px;padding:28px 32px;background:var(--card);display:flex;align-items:center;gap:16px;border-left:3px solid var(--lime);">
+    <span style="font-size:1.5rem">⚡</span>
+    <p style="font-size:0.92rem;color:var(--muted);line-height:1.6;">Délai de cordage <strong style="color:var(--white)">le plus rapide possible</strong> — contactez-nous pour convenir d'un créneau adapté.</p>
+  </div>
+</section>
+
+<!-- COULEURS -->
+<section id="couleurs">
+  <div class="couleurs-layout">
+    <div class="couleurs-left reveal">
+      <div class="section-tag">Couleurs disponibles</div>
+      <h2>Votre style, <span>votre couleur.</span></h2>
+      <p>Cliquez sur une couleur pour la voir en temps réel sur la raquette. Cordes verticales et horizontales peuvent être de couleurs différentes !</p>
+      <div class="couleurs-grid">
+        <div class="color-swatch selected" data-name="Noir" data-c1="#222" data-c2="#222" style="background:#1c1c1c;border-color:#555;" onclick="selectColor(this)"></div>
+        <div class="color-swatch" data-name="Blanc" data-c1="#e8e8e8" data-c2="#e8e8e8" style="background:#f0f0f0;" onclick="selectColor(this)"></div>
+        <div class="color-swatch" data-name="Rose" data-c1="#ff6eb4" data-c2="#ff6eb4" style="background:#ff6eb4;" onclick="selectColor(this)"></div>
+        <div class="color-swatch" data-name="Rouge" data-c1="#e82020" data-c2="#e82020" style="background:#e82020;" onclick="selectColor(this)"></div>
+        <div class="color-swatch" data-name="Violet" data-c1="#8b2fc9" data-c2="#8b2fc9" style="background:#8b2fc9;" onclick="selectColor(this)"></div>
+        <div class="color-swatch" data-name="Bleu" data-c1="#1a6eff" data-c2="#1a6eff" style="background:#1a6eff;" onclick="selectColor(this)"></div>
+        <div class="color-swatch" data-name="Multicolor" data-c1="multi" data-c2="multi" style="background:linear-gradient(135deg,#e82020 0%,#1a6eff 35%,#c8f02a 65%,#ff6eb4 100%);" onclick="selectColor(this)"></div>
+        <div class="color-swatch" data-name="Bi-couleur" data-c1="bi" data-c2="bi" style="background:linear-gradient(135deg,#1a6eff 50%,#e82020 50%);border-color:rgba(200,240,42,0.5)!important;" onclick="selectColor(this)"></div>
+      </div>
+      <div id="bicouleur-picker">
+        <div class="picker-label">🎨 Choisissez deux couleurs au choix parmi toutes les options :</div>
+        <div class="picker-row">
+          <div class="picker-col">
+            <label>Cordes verticales</label>
+            <select id="bi-c1" onchange="updateBiColor()">
+              <option value="#222">Noir</option><option value="#e8e8e8">Blanc</option>
+              <option value="#ff6eb4">Rose</option><option value="#e82020" selected>Rouge</option>
+              <option value="#8b2fc9">Violet</option><option value="#1a6eff">Bleu</option>
+            </select>
+          </div>
+          <div class="picker-col">
+            <label>Cordes horizontales</label>
+            <select id="bi-c2" onchange="updateBiColor()">
+              <option value="#222">Noir</option><option value="#e8e8e8">Blanc</option>
+              <option value="#ff6eb4">Rose</option><option value="#e82020">Rouge</option>
+              <option value="#8b2fc9">Violet</option><option value="#1a6eff" selected>Bleu</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="bicouleur-note">🎨 <strong>Bi-couleur disponible</strong> — Combinez deux couleurs au choix parmi toutes les options pour personnaliser vos cordes verticales et horizontales indépendamment.</div>
+    </div>
+
+    <!-- RAQUETTE BADMINTON : tamis ovale + tige fine + manche long -->
+    <div class="racket-visual reveal">
+      <svg id="racket-svg" viewBox="0 0 100 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Tamis ovale (petit, haut, étroit) -->
+        <ellipse cx="50" cy="72" rx="34" ry="52" fill="none" stroke="#c8f02a" stroke-width="3.5"/>
+        <defs><clipPath id="rc"><ellipse cx="50" cy="72" rx="30" ry="48"/></clipPath></defs>
+        <g clip-path="url(#rc)">
+          <!-- Cordes verticales -->
+          <line id="v1" x1="26" y1="24" x2="26" y2="120" stroke="#222" stroke-width="1.2"/>
+          <line id="v2" x1="32" y1="20" x2="32" y2="122" stroke="#222" stroke-width="1.2"/>
+          <line id="v3" x1="38" y1="18" x2="38" y2="124" stroke="#222" stroke-width="1.2"/>
+          <line id="v4" x1="44" y1="17" x2="44" y2="124" stroke="#222" stroke-width="1.2"/>
+          <line id="v5" x1="50" y1="17" x2="50" y2="125" stroke="#222" stroke-width="1.2"/>
+          <line id="v6" x1="56" y1="17" x2="56" y2="124" stroke="#222" stroke-width="1.2"/>
+          <line id="v7" x1="62" y1="18" x2="62" y2="124" stroke="#222" stroke-width="1.2"/>
+          <line id="v8" x1="68" y1="20" x2="68" y2="122" stroke="#222" stroke-width="1.2"/>
+          <line id="v9" x1="74" y1="24" x2="74" y2="120" stroke="#222" stroke-width="1.2"/>
+          <!-- Cordes horizontales -->
+          <line id="h1" x1="18" y1="32"  x2="82" y2="32"  stroke="#222" stroke-width="1.2"/>
+          <line id="h2" x1="17" y1="43"  x2="83" y2="43"  stroke="#222" stroke-width="1.2"/>
+          <line id="h3" x1="17" y1="54"  x2="83" y2="54"  stroke="#222" stroke-width="1.2"/>
+          <line id="h4" x1="17" y1="65"  x2="83" y2="65"  stroke="#222" stroke-width="1.2"/>
+          <line id="h5" x1="17" y1="76"  x2="83" y2="76"  stroke="#222" stroke-width="1.2"/>
+          <line id="h6" x1="17" y1="87"  x2="83" y2="87"  stroke="#222" stroke-width="1.2"/>
+          <line id="h7" x1="18" y1="98"  x2="82" y2="98"  stroke="#222" stroke-width="1.2"/>
+          <line id="h8" x1="20" y1="108" x2="80" y2="108" stroke="#222" stroke-width="1.2"/>
+          <line id="h9" x1="24" y1="117" x2="76" y2="117" stroke="#222" stroke-width="1.2"/>
+        </g>
+        <!-- Cadre par-dessus -->
+        <ellipse cx="50" cy="72" rx="34" ry="52" fill="none" stroke="#c8f02a" stroke-width="3.5"/>
+        <!-- Gorge en V (deux branches → tige) -->
+        <path d="M 31 122 Q 31 140 44 148" fill="none" stroke="#c8f02a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 69 122 Q 69 140 56 148" fill="none" stroke="#c8f02a" stroke-width="3" stroke-linecap="round"/>
+        <line x1="44" y1="148" x2="56" y2="148" stroke="#c8f02a" stroke-width="3"/>
+        <!-- Tige fine (shaft) -->
+        <line x1="50" y1="148" x2="50" y2="258" stroke="#c8f02a" stroke-width="3" stroke-linecap="round"/>
+        <!-- Manche -->
+        <rect x="45.5" y="258" width="9" height="130" rx="4.5" fill="#1a1a1a" stroke="#c8f02a" stroke-width="2.5"/>
+        <!-- Grip -->
+        <rect x="46.5" y="278" width="7" height="90" rx="3" fill="#111"/>
+        <line x1="46.5" y1="292" x2="53.5" y2="292" stroke="rgba(200,240,42,0.25)" stroke-width="0.8"/>
+        <line x1="46.5" y1="306" x2="53.5" y2="306" stroke="rgba(200,240,42,0.25)" stroke-width="0.8"/>
+        <line x1="46.5" y1="320" x2="53.5" y2="320" stroke="rgba(200,240,42,0.25)" stroke-width="0.8"/>
+        <line x1="46.5" y1="334" x2="53.5" y2="334" stroke="rgba(200,240,42,0.25)" stroke-width="0.8"/>
+        <line x1="46.5" y1="348" x2="53.5" y2="348" stroke="rgba(200,240,42,0.25)" stroke-width="0.8"/>
+        <!-- Embout -->
+        <rect x="44.5" y="384" width="11" height="6" rx="3" fill="#c8f02a"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUITS -->
+<section id="produits">
+  <div class="produits-header reveal">
+    <div class="section-tag">Ce qu'on propose</div>
+    <h2>Tout pour votre <span>jeu.</span></h2>
+  </div>
+  <div class="produits-grid reveal">
+    <div class="produit-card">
+      <div class="produit-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c8f02a" stroke-width="1.5"><path d="M12 2 Q18 8 18 14 A6 6 0 0 1 6 14 Q6 8 12 2Z"/></svg></div>
+      <div class="produit-name">Cordage Raquette</div>
+      <div class="produit-desc">Recâblage professionnel de votre raquette. Choix des couleurs, tension personnalisée, résultat impeccable.</div>
+      <div class="produit-photo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Ajouter votre photo</div>
+    </div>
+    <div class="produit-card" style="border-top:3px solid var(--lime);">
+      <div class="produit-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c8f02a" stroke-width="1.5"><rect x="3" y="3" width="18" height="12" rx="2"/><path d="M8 19h8M12 15v4"/><circle cx="8" cy="9" r="1"/><circle cx="16" cy="9" r="1"/><path d="M8 12h8"/></svg></div>
+      <div class="produit-name">Logos personnalisés</div>
+      <div class="produit-desc">On peut réaliser des logos et motifs directement sur votre cordage pour une touche encore plus personnelle et unique.</div>
+      <div class="produit-photo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Ajouter votre photo</div>
+    </div>
+    <div class="produit-card">
+      <div class="produit-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c8f02a" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></div>
+      <div class="produit-name">Volants &amp; Grips</div>
+      <div class="produit-desc">Sélection de volants (plume ou synthétique) et de grips de remplacement pour tous niveaux.</div>
+      <div class="produit-photo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Ajouter votre photo</div>
+    </div>
+  </div>
+  <div class="reveal" style="margin-top:3px;background:var(--card);padding:36px 40px;display:flex;align-items:center;gap:32px;border-bottom:3px solid var(--lime);">
+    <div style="font-size:3rem">👟</div>
+    <div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:900;text-transform:uppercase;">Chaussures de Badminton</div>
+      <div style="font-size:0.9rem;color:var(--muted);margin-top:6px;line-height:1.6;">Contactez-nous pour connaître les modèles disponibles.</div>
+    </div>
+    <a href="#contact" class="btn-primary" style="margin-left:auto;white-space:nowrap;flex-shrink:0;">Nous contacter →</a>
+  </div>
+</section>
+
+<!-- EQUIPE -->
+<section id="equipe">
+  <div class="equipe-header reveal">
+    <div class="section-tag">L'équipe</div>
+    <h2>Deux amis, <span>une passion.</span></h2>
+  </div>
+  <div class="reveal" style="margin-bottom:3px;background:var(--lime);padding:28px 40px;display:flex;align-items:center;gap:24px;">
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:4rem;font-weight:900;color:var(--bg);line-height:1;">25+</div>
+    <div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:900;text-transform:uppercase;color:var(--bg);">Raquettes déjà cordées</div>
+      <div style="font-size:0.88rem;color:rgba(0,0,0,0.55);margin-top:4px;">Bidou et Tienou ont déjà remis en jeu plus de 25 raquettes dans le Tonnerrois. Et ce n'est que le début !</div>
+    </div>
+  </div>
+  <div class="equipe-grid reveal">
+    <div class="membre-card">
+      <div class="membre-photo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Votre photo</span>
+      </div>
+      <div class="membre-info">
+        <div class="membre-name">Bidou</div>
+        <div class="membre-nickname">// Co-fondateur</div>
+        <a href="tel:0781662889" class="membre-phone">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.38 2 2 0 0 1 3.58 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          07 81 66 28 89
+        </a>
+      </div>
+    </div>
+    <div class="membre-card">
+      <div class="membre-photo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Votre photo</span>
+      </div>
+      <div class="membre-info">
+        <div class="membre-name">Tienou</div>
+        <div class="membre-nickname">// Co-fondateur</div>
+        <a href="tel:0695491752" class="membre-phone">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.38 2 2 0 0 1 3.58 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          06 95 49 17 52
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-left reveal">
+      <div class="section-tag">Nous contacter</div>
+      <h2>Prêt à <span>smasher</span> ?</h2>
+      <p>Envoyez-nous un message ou appelez-nous directement. On vous répond vite pour convenir d'un créneau de cordage.</p>
+      <div class="contact-cards">
+        <a href="tel:0781662889" class="contact-card">
+          <div class="contact-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c8f02a" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.38 2 2 0 0 1 3.58 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div class="contact-card-info">
+            <div class="contact-card-label">Téléphone</div>
+            <div class="contact-card-value">07 81 66 28 89</div>
+            <div class="contact-card-name">Bidou</div>
+          </div>
+          <span style="color:var(--muted);font-size:1.2rem">→</span>
+        </a>
+        <a href="tel:0695491752" class="contact-card">
+          <div class="contact-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c8f02a" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.38 2 2 0 0 1 3.58 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div class="contact-card-info">
+            <div class="contact-card-label">Téléphone</div>
+            <div class="contact-card-value">06 95 49 17 52</div>
+            <div class="contact-card-name">Tienou</div>
+          </div>
+          <span style="color:var(--muted);font-size:1.2rem">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <form id="contact-form" class="contact-form" action="https://formspree.io/f/xbdpjqvz" method="POST">
+        <input type="hidden" name="_subject" value="[SmashCord] Nouvelle demande de cordage"/>
+        <div class="form-field">
+          <label>Votre prénom *</label>
+          <input type="text" name="prenom" placeholder="Ex : Sophie" required/>
+        </div>
+        <div class="form-field">
+          <label>Téléphone / WhatsApp *</label>
+          <input type="tel" name="telephone" placeholder="06 XX XX XX XX" required/>
+        </div>
+        <div class="form-field">
+          <label>Formule souhaitée</label>
+          <select name="formule">
+            <option value="">Choisir une formule</option>
+            <option>15€ — Cordage fourni</option>
+            <option>10€ — Mon cordage</option>
+            <option>Renseignement produit</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Couleur(s) souhaitée(s)</label>
+          <select name="couleur">
+            <option value="">Choisir une couleur</option>
+            <option>Noir</option><option>Blanc</option><option>Rose</option>
+            <option>Rouge</option><option>Violet</option><option>Bleu</option>
+            <option>Multicolor</option>
+            <option>Bi-couleur (préciser dans le message)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Tension souhaitée</label>
+          <select name="tension">
+            <option value="">Je ne sais pas / Au choix</option>
+            <option>Moins de 8 kg — Débutant (souple)</option>
+            <option>8-9 kg — Intermédiaire</option>
+            <option>9-10 kg — Confirmé</option>
+            <option>10-11 kg — Avancé</option>
+            <option>11-12 kg — Compétition</option>
+            <option>Plus de 12 kg — Expert</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Logo souhaité ?</label>
+          <select name="logo">
+            <option value="Non">Non</option>
+            <option value="Oui">Oui (préciser dans le message)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Message</label>
+          <textarea name="message" placeholder="Dites-nous en plus (modèle de raquette, couleurs bi-couleur, logo, disponibilités...)"></textarea>
+        </div>
+        <button type="submit" class="form-submit" id="sendBtn">Envoyer ma demande ⚡</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">Smash<span>Cord</span></div>
+      <div class="footer-tagline">Cordage · Logos · Volants · Grips · Chaussures · Tonnerrois (89)</div>
+      <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="tel:0781662889" style="font-size:0.82rem;color:var(--muted);text-decoration:none;border:1px solid var(--border);padding:8px 16px;transition:color 0.2s;" onmouseover="this.style.color='#c8f02a'" onmouseout="this.style.color='#666'">📞 Bidou</a>
+        <a href="tel:0695491752" style="font-size:0.82rem;color:var(--muted);text-decoration:none;border:1px solid var(--border);padding:8px 16px;transition:color 0.2s;" onmouseover="this.style.color='#c8f02a'" onmouseout="this.style.color='#666'">📞 Tienou</a>
+      </div>
+    </div>
+    <div class="footer-nav">
+      <div class="footer-col">
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="#tarifs">Tarifs</a></li>
+          <li><a href="#couleurs">Couleurs</a></li>
+          <li><a href="#produits">Produits</a></li>
+          <li><a href="#equipe">L'équipe</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#">Cordage raquette</a></li>
+          <li><a href="#">Logos personnalisés</a></li>
+          <li><a href="#">Volants &amp; Grips</a></li>
+          <li><a href="#">Chaussures</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 SmashCord — Bidou &amp; Tienou. Tonnerrois, Yonne (89).</span>
+    <span>Fait avec 🏸 et passion</span>
+  </div>
+</footer>
+
+<script>
+// REVEAL
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e,i){
+      if(e.isIntersecting) setTimeout(function(){ e.target.classList.add('visible'); }, i*80);
+    });
+  },{threshold:0.08});
+  els.forEach(function(el){ io.observe(el); });
+})();
+
+// RAQUETTE COULEURS
+var vIds = ['v1','v2','v3','v4','v5','v6','v7','v8','v9'];
+var hIds = ['h1','h2','h3','h4','h5','h6','h7','h8','h9'];
+var multiPalette = ['#e82020','#1a6eff','#c8f02a','#ff6eb4','#8b2fc9','#e82020','#1a6eff','#c8f02a','#ff6eb4'];
+
+function setStrings(c1, c2, isMulti){
+  vIds.forEach(function(id,i){
+    var el = document.getElementById(id);
+    if(el) el.setAttribute('stroke', isMulti ? multiPalette[i % multiPalette.length] : c1);
+  });
+  hIds.forEach(function(id,i){
+    var el = document.getElementById(id);
+    if(el) el.setAttribute('stroke', isMulti ? multiPalette[(i+3) % multiPalette.length] : c2);
+  });
+}
+
+function selectColor(el){
+  document.querySelectorAll('.color-swatch').forEach(function(s){ s.classList.remove('selected'); });
+  el.classList.add('selected');
+  var c1 = el.dataset.c1;
+  var picker = document.getElementById('bicouleur-picker');
+  if(c1 === 'bi'){
+    picker.style.display = 'block';
+    updateBiColor();
+  } else if(c1 === 'multi'){
+    picker.style.display = 'none';
+    setStrings(null, null, true);
+  } else {
+    picker.style.display = 'none';
+    setStrings(c1, c1, false);
+  }
+  // sync formulaire
+  var sel = document.querySelector('[name="couleur"]');
+  var name = el.dataset.name;
+  if(sel){ for(var i=0;i<sel.options.length;i++){ if(sel.options[i].text.toLowerCase().indexOf(name.toLowerCase())===0){ sel.value=sel.options[i].value; break; } } }
+}
+
+function updateBiColor(){
+  var c1 = document.getElementById('bi-c1').value;
+  var c2 = document.getElementById('bi-c2').value;
+  setStrings(c1, c2, false);
+}
+
+setStrings('#222','#222',false);
+
+// FORMULAIRE FORMSPREE
+var form = document.getElementById('contact-form');
+var toast = document.getElementById('toast');
+
+function showToast(msg, isError){
+  toast.textContent = msg;
+  toast.className = isError ? 'error show' : 'show';
+  setTimeout(function(){ toast.className = ''; }, 5000);
+}
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  var btn = document.getElementById('sendBtn');
+  btn.disabled = true;
+  btn.textContent = 'Envoi en cours...';
+
+  var data = new FormData(form);
+  fetch(form.action, {
+    method: 'POST',
+    body: data,
+    headers: { 'Accept': 'application/json' }
+  })
+  .then(function(res){
+    if(res.ok){
+      showToast('✅ Message envoyé ! On vous contacte très vite 🏸', false);
+      form.reset();
+    } else {
+      return res.json().then(function(json){
+        showToast('Erreur : ' + (json.error || 'Réessayez plus tard.'), true);
+      });
+    }
+  })
+  .catch(function(){
+    showToast('Erreur réseau. Vérifiez votre connexion.', true);
+  })
+  .finally(function(){
+    btn.disabled = false;
+    btn.textContent = 'Envoyer ma demande ⚡';
+  });
+});
+</script>
+</body>
+</html>
